@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Barcha Yozuvlar</title>
+</head>
+<body>
+
+    <a href="/yozuvlar/">Barcha Yozuvlar</a>
+    <a href="/mualliflar/">Mualliflar</a>
+
+    <h1>Barcha Yozuvlar</h1>
+
+    {% if articles %}
+
+        {% for article in articles %}
+
+            <h2>{{ article.title }}</h2>
+
+            <p>Muallif: {{ article.author.name }}</p>
+
+            <p>Sana: {{ article.created_at }}</p>
+
+            <p>{{ article.content }}</p>
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>Yozuvlar mavjud emas.</p>
+
+    {% endif %}
+
+</body>
+</html>

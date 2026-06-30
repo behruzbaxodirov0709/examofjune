@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mualliflar</title>
+</head>
+<body>
+
+    <a href="/yozuvlar/">Barcha Yozuvlar</a>
+    <a href="/mualliflar/">Mualliflar</a>
+
+    <h1>Mualliflar</h1>
+
+    {% if authors %}
+
+        {% for author in authors %}
+
+            <h2>{{ author.name }}</h2>
+
+            <p>Bio: {{ author.bio }}</p>
+
+            <p>Tug'ilgan sana: {{ author.birth_date }}</p>
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>Mualliflar mavjud emas.</p>
+
+    {% endif %}
+
+</body>
+</html>
